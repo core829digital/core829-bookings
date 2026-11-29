@@ -18,6 +18,7 @@ import type * as eventTypes from "../eventTypes.js";
 import type * as google from "../google.js";
 import type * as http from "../http.js";
 import type * as internal_bookings from "../internal/bookings.js";
+import type * as leadForward from "../leadForward.js";
 import type * as lib_apiKeys from "../lib/apiKeys.js";
 import type * as lib_rateLimit from "../lib/rateLimit.js";
 import type * as lib_slotEngine from "../lib/slotEngine.js";
@@ -45,6 +46,7 @@ declare const fullApi: ApiFromModules<{
   google: typeof google;
   http: typeof http;
   "internal/bookings": typeof internal_bookings;
+  leadForward: typeof leadForward;
   "lib/apiKeys": typeof lib_apiKeys;
   "lib/rateLimit": typeof lib_rateLimit;
   "lib/slotEngine": typeof lib_slotEngine;

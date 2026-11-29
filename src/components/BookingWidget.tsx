@@ -48,11 +48,14 @@ export function BookingWidget({
   rescheduleToken = null,
   compact = false,
   theme,
+  initialService = "",
 }: {
   slug: string;
   rescheduleToken?: string | null;
   compact?: boolean;
   theme?: WidgetTheme;
+  /** Servizio preselezionato (da ?service= nel link), già validato con serviceFromParam. */
+  initialService?: string;
 }) {
   useGoogleFont(theme?.font);
   const { t } = useTranslation();
@@ -150,6 +153,7 @@ export function BookingWidget({
           rescheduleToken={rescheduleToken}
           onBack={() => setSelectedSlot(null)}
           onBooked={(cancelToken) => setConfirmation({ cancelToken })}
+          initialService={initialService}
         />
       ) : (
         <div className="mt-6">
@@ -233,6 +237,7 @@ function BookingForm({
   rescheduleToken,
   onBack,
   onBooked,
+  initialService,
 }: {
   slug: string;
   slot: Slot;
@@ -241,13 +246,14 @@ function BookingForm({
   rescheduleToken: string | null;
   onBack: () => void;
   onBooked: (cancelToken: string) => void;
+  initialService: string;
 }) {
   const { t } = useTranslation();
   const createBooking = useMutation(api.bookings.create);
   const rescheduleBooking = useMutation(api.bookings.reschedule);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState("");
+  const [service, setService] = useState(initialService);
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);

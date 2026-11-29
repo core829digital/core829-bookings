@@ -128,6 +128,17 @@ export const create = mutation({
       endTime,
       cancelToken,
     });
+    // Prenotazioni CORE829 (non dei siti clienti): anche richiesta nel portale, con il servizio scelto.
+    if (eventType.organizationId === undefined) {
+      await ctx.scheduler.runAfter(0, internal.leadForward.forwardBookingAsLead, {
+        inviteeName: args.inviteeName,
+        inviteeEmail: args.inviteeEmail,
+        eventTypeName: eventType.name,
+        startTime: args.startTime,
+        service: args.service,
+        notes: args.notes,
+      });
+    }
     // No-ops for internal CORE829 event types (eventType.organizationId is
     // undefined) — scheduleForBooking checks that itself. Bookings made on
     // a client's own hosted page (/o/[slug]) go through this same public

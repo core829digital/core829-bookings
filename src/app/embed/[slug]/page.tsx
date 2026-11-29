@@ -3,6 +3,7 @@
 import { use } from "react";
 import { useSearchParams } from "next/navigation";
 import { BookingWidget } from "@/components/BookingWidget";
+import { serviceFromParam } from "@/lib/services";
 
 // Chrome-free version of the booking flow, meant to be embedded via
 // <iframe src="https://bookings.core829.net/embed/[slug]"> on any site —
@@ -25,6 +26,7 @@ export default function EmbedBookingPage({
   const accent = searchParams.get("accent") ?? undefined;
   const font = searchParams.get("font") ?? undefined;
   const logo = searchParams.get("logo");
+  const initialService = serviceFromParam(searchParams.get("service"));
 
   return (
     <div className="min-h-screen bg-background px-4 py-4">
@@ -32,6 +34,7 @@ export default function EmbedBookingPage({
         slug={slug}
         compact
         theme={{ accent, font, showLogo: logo !== "0" }}
+        initialService={initialService}
       />
     </div>
   );
