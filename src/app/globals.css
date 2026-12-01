@@ -252,6 +252,7 @@ liquid-glass {
   --image: linear-gradient(#141416, #141416);
 }
 liquid-glass.glass-light {
+  color: var(--color-foreground); /* la libreria imposta testo bianco sulle scene: sulle sezioni chiare serve il testo scuro */
   background: #f8f8f8;
   --image: url(/brand/glass-light.webp);
 }
